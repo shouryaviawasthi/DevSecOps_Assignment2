@@ -1,0 +1,190 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  customer
+  support_agent
+  admin
+}
+
+enum OrderStatus {
+  pending
+  shipped
+  delivered
+  cancelled
+}
+
+enum TicketStatus {
+  open
+  in_progress
+  escalated
+  resolved
+  closed
+}
+
+enum TicketPriority {
+  low
+  medium
+  high
+  urgent
+}
+
+enum SenderType {
+  customer
+  ai_agent
+  support_staff
+  system
+}
+
+enum RefundStatus {
+  pending_review
+  approved
+  rejected
+  processed
+}
+
+enum EscalationDecision {
+  pending
+  approved
+  rejected
+  more_info_requested
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         Role     @default(customer)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  orders              Order[]
+  tickets             Ticket[]
+  refundsRequested    Refund[]     @relation("RefundRequester")
+  refundsReviewed     Refund[]     @relation("RefundReviewer")
+  escalationsAssigned Escalation[] @relation("EscalationAssignee")
+  auditLogs           AuditLog[]
+
+  @@map("users")
+}
+
+model Order {
+  id           String      @id
+  customerId   String      @map("customer_id")
+  status       OrderStatus @default(pending)
+  deliveryDate DateTime?   @map("delivery_date")
+  totalAmount  Decimal     @map("total_amount") @db.Decimal(10, 2)
+  itemName     String      @map("item_name")
+  category     String
+  createdAt    DateTime    @default(now()) @map("created_at")
+
+  customer User     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  tickets  Ticket[]
+  refunds  Refund[]
+
+  @@index([customerId])
+  @@index([status])
+  @@map("orders")
+}
+
+model Ticket {
+  id          String         @id @default(uuid())
+  customerId  String         @map("customer_id")
+  orderId     String?        @map("order_id")
+  subject     String
+  description String
+  category    String
+  status      TicketStatus   @default(open)
+  priority    TicketPriority @default(medium)
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  customer    User         @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  order       Order?       @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  messages    Message[]
+  refunds     Refund[]
+  escalations Escalation[]
+
+  @@index([customerId])
+  @@index([orderId])
+  @@index([status, priority])
+  @@map("tickets")
+}
+
+model Message {
+  id         String     @id @default(uuid())
+  ticketId   String     @map("ticket_id")
+  senderType SenderType @map("sender_type")
+  content    String
+  createdAt  DateTime   @default(now()) @map("created_at")
+
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId, createdAt])
+  @@map("messages")
+}
+
+model Refund {
+  id             String       @id @default(uuid())
+  orderId        String       @map("order_id")
+  ticketId       String       @map("ticket_id")
+  amount         Decimal      @db.Decimal(10, 2)
+  reason         String
+  status         RefundStatus @default(pending_review)
+  idempotencyKey String       @unique @map("idempotency_key")
+  requestedBy    String       @map("requested_by")
+  reviewedBy     String?      @map("reviewed_by")
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  ticket    Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  requester User   @relation("RefundRequester", fields: [requestedBy], references: [id], onDelete: Restrict)
+  reviewer  User?  @relation("RefundReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([ticketId])
+  @@index([status])
+  @@map("refunds")
+}
+
+model Escalation {
+  id           String             @id @default(uuid())
+  ticketId     String             @map("ticket_id")
+  summary      String
+  priority     TicketPriority     @default(high)
+  assignedTo   String?            @map("assigned_to")
+  decision     EscalationDecision @default(pending)
+  internalNote String?            @map("internal_note")
+  createdAt    DateTime           @default(now()) @map("created_at")
+  updatedAt    DateTime           @updatedAt @map("updated_at")
+
+  ticket   Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  assignee User?  @relation("EscalationAssignee", fields: [assignedTo], references: [id], onDelete: SetNull)
+
+  @@index([ticketId])
+  @@index([decision])
+  @@map("escalations")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?  @map("actor_id")
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String   @map("entity_id")
+  metadata   Json?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([actorId])
+  @@map("audit_logs")
+}
