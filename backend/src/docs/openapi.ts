@@ -111,5 +111,44 @@ export const openApiSpec = {
         responses: { '201': { description: 'Message created' } },
       },
     },
+    '/refunds': {
+      get: {
+        tags: ['Refunds'],
+        summary: 'List refunds (customers see own; staff see all)',
+        responses: { '200': { description: 'Refunds list' } },
+      },
+      post: {
+        tags: ['Refunds'],
+        summary: 'Request a refund (enforces ownership, return window, idempotency, and ₹5,000 escalation)',
+        responses: {
+          '201': { description: 'Refund processed or escalated' },
+          '200': { description: 'Duplicate idempotency key returned existing refund' },
+          '422': { description: 'Rejected by return policy' },
+        },
+      },
+    },
+    '/refunds/{id}/decision': {
+      post: {
+        tags: ['Refunds'],
+        summary: 'Approve or reject a pending refund (Support Agent / Admin only)',
+        parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+        responses: { '200': { description: 'Refund decision recorded' }, '403': { description: 'Forbidden' } },
+      },
+    },
+    '/escalations': {
+      get: {
+        tags: ['Escalations'],
+        summary: 'List escalated cases (Support Agent / Admin only)',
+        responses: { '200': { description: 'Escalations list' }, '403': { description: 'Forbidden' } },
+      },
+    },
+    '/escalations/{id}/review': {
+      post: {
+        tags: ['Escalations'],
+        summary: 'Review an escalation (approve, reject, or request more info)',
+        parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+        responses: { '200': { description: 'Escalation reviewed' }, '403': { description: 'Forbidden' } },
+      },
+    },
   },
 };

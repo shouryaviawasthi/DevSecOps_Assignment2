@@ -10,6 +10,8 @@ import { openApiSpec } from './docs/openapi';
 import { authRouter } from './routes/auth.routes';
 import { ordersRouter } from './routes/orders.routes';
 import { ticketsRouter } from './routes/tickets.routes';
+import { refundsRouter } from './routes/refunds.routes';
+import { escalationsRouter } from './routes/escalations.routes';
 import { AppError } from './utils/errors';
 
 export const app = express();
@@ -66,6 +68,8 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
 app.use('/api/auth', authRouter);
 app.use('/api/orders', ordersRouter);
 app.use('/api/tickets', ticketsRouter);
+app.use('/api/refunds', refundsRouter);
+app.use('/api/escalations', escalationsRouter);
 
 app.use((_req: Request, res: Response) => {
   res.status(404).json({
