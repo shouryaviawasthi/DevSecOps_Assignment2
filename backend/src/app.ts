@@ -2,9 +2,15 @@ import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import swaggerUi from 'swagger-ui-express';
 import { env } from './config/env';
 import { logger } from './config/logger';
 import { prisma } from './config/prisma';
+import { openApiSpec } from './docs/openapi';
+import { authRouter } from './routes/auth.routes';
+import { ordersRouter } from './routes/orders.routes';
+import { ticketsRouter } from './routes/tickets.routes';
+import { AppError } from './utils/errors';
 
 export const app = express();
 
@@ -52,6 +58,15 @@ app.get('/api/health', async (_req: Request, res: Response) => {
   });
 });
 
+app.get('/api-docs.json', (_req: Request, res: Response) => {
+  res.status(200).json(openApiSpec);
+});
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
+
+app.use('/api/auth', authRouter);
+app.use('/api/orders', ordersRouter);
+app.use('/api/tickets', ticketsRouter);
+
 app.use((_req: Request, res: Response) => {
   res.status(404).json({
     error: {
@@ -62,6 +77,17 @@ app.use((_req: Request, res: Response) => {
 });
 
 app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
+  if (err instanceof AppError) {
+    res.status(err.statusCode).json({
+      error: {
+        code: err.code,
+        message: err.message,
+        ...(err.details !== undefined ? { details: err.details } : {}),
+      },
+    });
+    return;
+  }
+
   logger.error({ err: err.message }, 'Unhandled server error');
   res.status(500).json({
     error: {
