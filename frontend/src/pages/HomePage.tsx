@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ShoppingCartIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const POLICY_ROWS = [
@@ -18,7 +18,8 @@ export function HomePage() {
       <header className="bg-white border-b border-[#dcdce0]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-[2px] bg-[#853bce]" />
+            {/* <span className="w-2.5 h-2.5 rounded-[2px] bg-[#853bce]" /> */}
+            <ShoppingCartIcon className="w-4.5 h-4.5 rounded-[2px] text-[#853bce]" />
             <span className="font-semibold text-[15px] text-[#13111c] tracking-tight">
               ShopCare
             </span>
