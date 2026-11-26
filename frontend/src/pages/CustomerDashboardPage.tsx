@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Package, MessageSquare, RefreshCw, PlusCircle, AlertCircle } from 'lucide-react';
+import { Plus, AlertCircle } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { StatusBadge } from '../components/StatusBadge';
 import { apiRequest, ApiError } from '../lib/api';
@@ -30,95 +30,94 @@ export function CustomerDashboardPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  const activeTicketCount = tickets.filter(
+    (t) => t.status !== 'closed' && t.status !== 'resolved',
+  ).length;
+
   return (
     <Layout>
-      <div className="space-y-6">
+      <div className="space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold text-slate-900">Customer Dashboard</h1>
-            <p className="text-sm text-slate-500">Overview of your recent orders, support tickets, and refunds</p>
+            <h1 className="text-[24px] font-semibold leading-[32px] text-[#13111c]">Overview</h1>
+            <p className="text-sm text-[#545260]">
+              Your orders, open support threads, and refund statuses
+            </p>
           </div>
           <Link
             to="/tickets/new"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[4px] bg-[#853bce] hover:bg-[#553f83] text-white text-sm font-medium transition-colors"
           >
-            <PlusCircle className="w-4 h-4" />
-            Raise Support Ticket
+            <Plus className="w-4 h-4" />
+            New support ticket
           </Link>
         </div>
 
         {error && (
-          <div className="rounded-xl bg-rose-50 border border-rose-200 p-4 flex items-center gap-2 text-sm text-rose-700">
+          <div className="rounded-[4px] bg-rose-50 border border-rose-200 p-4 flex items-center gap-2 text-sm text-rose-700">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-28 rounded-xl bg-white border border-slate-200 animate-pulse" />
-            ))}
-          </div>
+          <div className="h-24 rounded-[8px] bg-white border border-[#dcdce0] animate-pulse" />
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-white rounded-xl border border-slate-200 p-5 flex items-center gap-4">
-                <div className="p-3 rounded-xl bg-indigo-50 text-indigo-600">
-                  <Package className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-medium text-slate-500 uppercase">Total Orders</p>
-                  <p className="text-2xl font-semibold text-slate-900">{orders.length}</p>
-                </div>
+            {/* Compact Hairline Metric Strip */}
+            <div className="bg-white border border-[#dcdce0] rounded-[8px] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#dcdce0]">
+              <div className="p-5">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-[#545260]">
+                  Orders
+                </p>
+                <p className="text-2xl font-semibold text-[#13111c] mt-1">{orders.length}</p>
               </div>
-
-              <div className="bg-white rounded-xl border border-slate-200 p-5 flex items-center gap-4">
-                <div className="p-3 rounded-xl bg-amber-50 text-amber-600">
-                  <MessageSquare className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-medium text-slate-500 uppercase">Active Tickets</p>
-                  <p className="text-2xl font-semibold text-slate-900">
-                    {tickets.filter((t) => t.status !== 'closed' && t.status !== 'resolved').length}
-                  </p>
-                </div>
+              <div className="p-5">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-[#545260]">
+                  Open Tickets
+                </p>
+                <p className="text-2xl font-semibold text-[#13111c] mt-1">{activeTicketCount}</p>
               </div>
-
-              <div className="bg-white rounded-xl border border-slate-200 p-5 flex items-center gap-4">
-                <div className="p-3 rounded-xl bg-emerald-50 text-emerald-600">
-                  <RefreshCw className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-medium text-slate-500 uppercase">Refund Requests</p>
-                  <p className="text-2xl font-semibold text-slate-900">{refunds.length}</p>
-                </div>
+              <div className="p-5">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-[#545260]">
+                  Refund Requests
+                </p>
+                <p className="text-2xl font-semibold text-[#13111c] mt-1">{refunds.length}</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="font-semibold text-slate-900">Recent Tickets</h2>
-                  <Link to="/tickets/new" className="text-xs font-medium text-indigo-600 hover:underline">
-                    + New Ticket
+              <section className="bg-white border border-[#dcdce0] rounded-[8px] overflow-hidden">
+                <div className="px-5 py-3.5 border-b border-[#dcdce0] flex items-center justify-between bg-[#fafafb]">
+                  <h2 className="text-sm font-semibold text-[#13111c]">Support Tickets</h2>
+                  <Link
+                    to="/tickets/new"
+                    className="text-xs font-medium text-[#853bce] hover:underline"
+                  >
+                    + Create
                   </Link>
                 </div>
                 {tickets.length === 0 ? (
-                  <p className="text-sm text-slate-500 py-6 text-center">No support tickets yet.</p>
+                  <p className="text-sm text-[#545260] py-8 text-center">No support tickets yet.</p>
                 ) : (
-                  <div className="divide-y divide-slate-100">
-                    {tickets.slice(0, 5).map((ticket) => (
+                  <div className="divide-y divide-[#dcdce0]">
+                    {tickets.slice(0, 6).map((ticket) => (
                       <Link
                         key={ticket.id}
                         to={`/tickets/${ticket.id}`}
-                        className="py-3 flex items-center justify-between gap-3 hover:bg-slate-50 -mx-2 px-2 rounded-lg transition-colors"
+                        className="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[#f7f7f8] transition-colors"
                       >
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-slate-900 truncate">{ticket.subject}</p>
-                          <p className="text-xs text-slate-500">
-                            {ticket.orderId ? `Order ${ticket.orderId} · ` : ''}
-                            {ticket.category}
+                          <p className="text-sm font-medium text-[#13111c] truncate">
+                            {ticket.subject}
+                          </p>
+                          <p className="text-xs text-[#545260] mt-0.5">
+                            {ticket.orderId && (
+                              <span className="font-mono-code text-[#553f83] mr-1.5">
+                                {ticket.orderId}
+                              </span>
+                            )}
+                            <span className="capitalize">{ticket.category.replace('_', ' ')}</span>
                           </p>
                         </div>
                         <StatusBadge value={ticket.status} />
@@ -128,23 +127,29 @@ export function CustomerDashboardPage() {
                 )}
               </section>
 
-              <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="font-semibold text-slate-900">Recent Orders &amp; Refunds</h2>
-                  <Link to="/orders" className="text-xs font-medium text-indigo-600 hover:underline">
+              <section className="bg-white border border-[#dcdce0] rounded-[8px] overflow-hidden">
+                <div className="px-5 py-3.5 border-b border-[#dcdce0] flex items-center justify-between bg-[#fafafb]">
+                  <h2 className="text-sm font-semibold text-[#13111c]">Recent Orders</h2>
+                  <Link to="/orders" className="text-xs font-medium text-[#853bce] hover:underline">
                     View all
                   </Link>
                 </div>
                 {orders.length === 0 ? (
-                  <p className="text-sm text-slate-500 py-6 text-center">No orders found.</p>
+                  <p className="text-sm text-[#545260] py-8 text-center">No orders found.</p>
                 ) : (
-                  <div className="divide-y divide-slate-100">
-                    {orders.slice(0, 5).map((order) => (
-                      <div key={order.id} className="py-3 flex items-center justify-between gap-3">
+                  <div className="divide-y divide-[#dcdce0]">
+                    {orders.slice(0, 6).map((order) => (
+                      <div
+                        key={order.id}
+                        className="px-5 py-3.5 flex items-center justify-between gap-3"
+                      >
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-slate-900 truncate">{order.itemName}</p>
-                          <p className="text-xs text-slate-500">
-                            {order.id} · ₹{Number(order.totalAmount).toLocaleString('en-IN')}
+                          <p className="text-sm font-medium text-[#13111c] truncate">
+                            {order.itemName}
+                          </p>
+                          <p className="text-xs text-[#545260] mt-0.5">
+                            <span className="font-mono-code text-[#553f83]">{order.id}</span> · ₹
+                            {Number(order.totalAmount).toLocaleString('en-IN')}
                           </p>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">

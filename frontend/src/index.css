@@ -1,1 +1,29 @@
 @import "tailwindcss";
+
+:root {
+  --surface-base: #f7f7f8;
+  --surface-white: #ffffff;
+  --surface-subtle: #efeff2;
+  --brand-purple: #853bce;
+  --brand-purple-dark: #553f83;
+  --accent-violet: #a78bfa;
+  --success-green: #42946e;
+  --text-primary: #13111c;
+  --text-muted: #545260;
+  --text-subtle: #7c7a89;
+  --border-default: #dcdce0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--surface-base);
+  color: var(--text-primary);
+}
+
+.font-serif-hero {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Consolas, monospace;
+}

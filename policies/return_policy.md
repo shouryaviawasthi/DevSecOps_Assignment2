@@ -27,3 +27,8 @@
 - **Category:** `books`
 - **Return Window:** **7 days** from the delivery date.
 - **Eligible Conditions:** Damaged pages, misprints, or wrong title delivered.
+
+## Personal Care Policy
+- **Category:** `personal_care`
+- **Return Window:** **7 days** from the delivery date.
+- **Eligible Conditions:** Unopened/sealed items, damaged bottle/packaging on arrival, or wrong product delivered.

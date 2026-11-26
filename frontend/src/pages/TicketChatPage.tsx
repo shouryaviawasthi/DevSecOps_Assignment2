@@ -1,15 +1,6 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import {
-  ArrowLeft,
-  Bot,
-  Send,
-  User as UserIcon,
-  Headphones,
-  AlertCircle,
-  Package,
-  RefreshCw,
-} from 'lucide-react';
+import { ArrowLeft, Send, AlertCircle } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { StatusBadge } from '../components/StatusBadge';
 import { useAuth } from '../context/AuthContext';
@@ -69,9 +60,7 @@ export function TicketChatPage() {
       await loadTicket();
     } catch (err) {
       setSendError(
-        err instanceof ApiError
-          ? err.message
-          : 'Failed to send message. Please try again.',
+        err instanceof ApiError ? err.message : 'Failed to send message. Please try again.',
       );
     } finally {
       setSending(false);
@@ -81,33 +70,37 @@ export function TicketChatPage() {
   return (
     <Layout>
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
+        <div>
           <Link
             to={isStaff ? '/staff' : '/dashboard'}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#545260] hover:text-[#13111c]"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to {isStaff ? 'Support Desk' : 'Dashboard'}
+            Back to {isStaff ? 'Support Desk' : 'Overview'}
           </Link>
         </div>
 
         {loading ? (
-          <div className="h-96 rounded-2xl bg-white border border-slate-200 animate-pulse" />
+          <div className="h-96 rounded-[8px] bg-white border border-[#dcdce0] animate-pulse" />
         ) : error || !ticket ? (
-          <div className="rounded-xl bg-rose-50 border border-rose-200 p-6 flex items-center gap-3 text-sm text-rose-700">
+          <div className="rounded-[4px] bg-rose-50 border border-rose-200 p-5 flex items-center gap-3 text-sm text-rose-700">
             <AlertCircle className="w-5 h-5 shrink-0" />
             <span>{error || 'Ticket not found.'}</span>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Chat Column */}
-            <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 flex flex-col h-[640px]">
-              <div className="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Thread Column */}
+            <div className="lg:col-span-8 bg-white border border-[#dcdce0] rounded-[8px] flex flex-col h-[640px] overflow-hidden">
+              <div className="px-5 py-4 border-b border-[#dcdce0] bg-[#fafafb] flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <h1 className="text-lg font-semibold text-slate-900 truncate">{ticket.subject}</h1>
-                  <p className="text-xs text-slate-500 capitalize">
-                    Category: {ticket.category.replace('_', ' ')} · Created{' '}
-                    {new Date(ticket.createdAt).toLocaleString()}
+                  <h1 className="text-[16px] font-semibold text-[#13111c] truncate">
+                    {ticket.subject}
+                  </h1>
+                  <p className="text-xs text-[#545260] capitalize mt-0.5">
+                    {ticket.category.replace('_', ' ')} ·{' '}
+                    <span className="font-mono-code text-[11px]">
+                      {new Date(ticket.createdAt).toLocaleString()}
+                    </span>
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -116,9 +109,9 @@ export function TicketChatPage() {
                 </div>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-slate-50/50">
+              <div className="flex-1 overflow-y-auto p-5 space-y-5 bg-[#f7f7f8]/60">
                 {messages.length === 0 ? (
-                  <p className="text-sm text-slate-500 text-center py-10">
+                  <p className="text-sm text-[#545260] text-center py-10">
                     No messages yet. Start the conversation below.
                   </p>
                 ) : (
@@ -130,31 +123,28 @@ export function TicketChatPage() {
                         key={msg.id}
                         className={`flex flex-col ${isCustomer ? 'items-end' : 'items-start'}`}
                       >
-                        <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">
-                          {isCustomer ? (
-                            <UserIcon className="w-3.5 h-3.5" />
-                          ) : isAgent ? (
-                            <Bot className="w-3.5 h-3.5 text-indigo-600" />
-                          ) : (
-                            <Headphones className="w-3.5 h-3.5 text-emerald-600" />
-                          )}
-                          <span className="font-medium">
+                        <div className="flex items-center gap-2 text-[11px] text-[#545260] mb-1">
+                          <span className="font-semibold text-[#13111c]">
                             {isCustomer
                               ? 'Customer'
                               : isAgent
                                 ? 'ShopCare AI Agent'
                                 : 'Support Specialist'}
                           </span>
-                          <span>·</span>
-                          <span>{new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                          <span className="font-mono-code text-[#7c7a89]">
+                            {new Date(msg.createdAt).toLocaleTimeString([], {
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })}
+                          </span>
                         </div>
                         <div
-                          className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-wrap ${
+                          className={`max-w-[85%] rounded-[8px] px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
                             isCustomer
-                              ? 'bg-indigo-600 text-white rounded-br-sm'
+                              ? 'bg-[#853bce] text-white'
                               : isAgent
-                                ? 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm shadow-2xs'
-                                : 'bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-bl-sm'
+                                ? 'bg-white border border-[#dcdce0] text-[#13111c]'
+                                : 'bg-[#42946e]/10 border border-[#42946e]/30 text-[#13111c]'
                           }`}
                         >
                           {msg.content}
@@ -164,17 +154,16 @@ export function TicketChatPage() {
                   })
                 )}
                 {sending && (
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <Bot className="w-4 h-4 text-indigo-600 animate-pulse" />
-                    <span>AI support agent is reviewing your request...</span>
+                  <div className="text-xs text-[#553f83] font-medium">
+                    Support agent is reviewing your request...
                   </div>
                 )}
                 <div ref={bottomRef} />
               </div>
 
-              <div className="p-4 border-t border-slate-200 bg-white rounded-b-2xl space-y-2">
+              <div className="p-4 border-t border-[#dcdce0] bg-white space-y-2">
                 {sendError && (
-                  <div className="rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700 flex items-center gap-2">
+                  <div className="rounded-[4px] bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700 flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{sendError}</span>
                   </div>
@@ -189,15 +178,15 @@ export function TicketChatPage() {
                         ? 'Reply as support specialist...'
                         : 'Ask about your order or request a refund (e.g., ORD-1001)...'
                     }
-                    className="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="flex-1 rounded-[4px] bg-white border border-[#dcdce0] px-3.5 py-2 text-sm text-[#13111c] placeholder-[#a1a0ab] focus:outline-none focus:border-[#853bce]"
                     disabled={sending}
                   />
                   <button
                     type="submit"
                     disabled={sending || !input.trim()}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-[#853bce] hover:bg-[#553f83] text-white text-sm font-medium disabled:opacity-50 cursor-pointer transition-colors"
                   >
-                    <Send className="w-4 h-4" />
+                    <Send className="w-3.5 h-3.5" />
                     Send
                   </button>
                 </form>
@@ -205,24 +194,25 @@ export function TicketChatPage() {
             </div>
 
             {/* Context Sidebar */}
-            <div className="space-y-4">
-              <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-                <h2 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-                  <Package className="w-4 h-4 text-slate-500" />
+            <div className="lg:col-span-4 space-y-4">
+              <div className="bg-white border border-[#dcdce0] rounded-[8px] p-5 space-y-3">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-[#545260]">
                   Order Context
                 </h2>
                 {ticket.order ? (
                   <div className="text-sm space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="font-medium text-indigo-700">{ticket.order.id}</span>
+                      <span className="font-mono-code font-medium text-[#553f83]">
+                        {ticket.order.id}
+                      </span>
                       <StatusBadge value={ticket.order.status} />
                     </div>
-                    <p className="text-slate-800">{ticket.order.itemName}</p>
-                    <p className="text-xs text-slate-500 capitalize">
-                      Category: {ticket.order.category.replace('_', ' ')} · Total: ₹
+                    <p className="font-medium text-[#13111c]">{ticket.order.itemName}</p>
+                    <p className="text-xs text-[#545260] capitalize">
+                      {ticket.order.category.replace('_', ' ')} · ₹
                       {Number(ticket.order.totalAmount).toLocaleString('en-IN')}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#545260]">
                       Delivered:{' '}
                       {ticket.order.deliveryDate
                         ? new Date(ticket.order.deliveryDate).toLocaleDateString()
@@ -230,33 +220,40 @@ export function TicketChatPage() {
                     </p>
                   </div>
                 ) : (
-                  <p className="text-sm text-slate-500">No order linked to this ticket yet.</p>
+                  <p className="text-sm text-[#545260]">No order linked to this ticket yet.</p>
                 )}
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-                <h2 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-                  <RefreshCw className="w-4 h-4 text-slate-500" />
+              <div className="bg-white border border-[#dcdce0] rounded-[8px] p-5 space-y-3">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-[#545260]">
                   Refund &amp; Escalation Status
                 </h2>
                 {(!ticket.refunds || ticket.refunds.length === 0) &&
                 (!ticket.escalations || ticket.escalations.length === 0) ? (
-                  <p className="text-sm text-slate-500">No refunds or escalations recorded yet.</p>
+                  <p className="text-sm text-[#545260]">
+                    No refunds or escalations recorded yet.
+                  </p>
                 ) : (
                   <div className="space-y-2.5">
                     {ticket.refunds?.map((refund) => (
-                      <div key={refund.id} className="rounded-lg border border-slate-200 p-3 space-y-1">
+                      <div
+                        key={refund.id}
+                        className="rounded-[4px] bg-[#f7f7f8] border border-[#dcdce0] p-3 space-y-1"
+                      >
                         <div className="flex items-center justify-between">
-                          <span className="text-sm font-medium text-slate-900">
+                          <span className="text-sm font-medium text-[#13111c]">
                             Refund ₹{Number(refund.amount).toLocaleString('en-IN')}
                           </span>
                           <StatusBadge value={refund.status} />
                         </div>
-                        <p className="text-xs text-slate-500 line-clamp-2">{refund.reason}</p>
+                        <p className="text-xs text-[#545260] line-clamp-2">{refund.reason}</p>
                       </div>
                     ))}
                     {ticket.escalations?.map((esc) => (
-                      <div key={esc.id} className="rounded-lg border border-amber-200 bg-amber-50/50 p-3 space-y-1">
+                      <div
+                        key={esc.id}
+                        className="rounded-[4px] border border-amber-200 bg-amber-50 p-3 space-y-1"
+                      >
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-semibold text-amber-900">Escalation</span>
                           <StatusBadge value={esc.decision} />

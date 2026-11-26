@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ShieldCheck, AlertCircle } from 'lucide-react';
+import { AlertCircle, ShoppingCartIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ApiError } from '../lib/api';
 
@@ -39,74 +39,77 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-sm border border-slate-200 p-8 space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-600 text-white">
-            <ShieldCheck className="w-6 h-6" />
-          </div>
+    <div className="min-h-screen bg-[#f7f7f8] text-[#13111c] flex flex-col justify-center items-center p-4">
+      <div className="max-w-md w-full space-y-6">
+        <Link to="/" className="inline-flex items-center gap-2">
+          {/* <span className="w-2.5 h-2.5 rounded-[2px] bg-[#853bce]" /> */}
+          <ShoppingCartIcon className="w-4.5 h-4.5 rounded-[2px] text-[#853bce]" />
+          <span className="font-semibold text-[15px] text-[#13111c] tracking-tight">ShopCare</span>
+        </Link>
+
+        <div className="bg-white border border-[#dcdce0] rounded-[8px] p-6 sm:p-8 space-y-6">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900">Create Customer Account</h1>
-            <p className="text-sm text-slate-500">Track orders, tickets &amp; refunds</p>
+            <h1 className="text-[20px] font-semibold text-[#13111c]">Create customer account</h1>
+            <p className="text-sm text-[#545260] mt-0.5">Track orders, tickets, and refunds</p>
           </div>
+
+          {error && (
+            <div className="rounded-[4px] bg-rose-50 border border-rose-200 p-3 flex items-start gap-2 text-sm text-rose-700">
+              <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-[13px] font-medium text-[#13111c] mb-1">Full Name</label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Shouryavi Awasthi"
+                className="w-full rounded-[4px] bg-white border border-[#dcdce0] px-3 py-2 text-sm text-[#13111c] placeholder-[#a1a0ab] focus:outline-none focus:border-[#853bce]"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-[13px] font-medium text-[#13111c] mb-1">Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full rounded-[4px] bg-white border border-[#dcdce0] px-3 py-2 text-sm text-[#13111c] placeholder-[#a1a0ab] focus:outline-none focus:border-[#853bce]"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-[13px] font-medium text-[#13111c] mb-1">Password</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Minimum 8 characters"
+                className="w-full rounded-[4px] bg-white border border-[#dcdce0] px-3 py-2 text-sm text-[#13111c] placeholder-[#a1a0ab] focus:outline-none focus:border-[#853bce]"
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full rounded-[4px] bg-[#853bce] hover:bg-[#553f83] text-white py-2 text-sm font-medium disabled:opacity-60 cursor-pointer transition-colors"
+            >
+              {submitting ? 'Creating account...' : 'Create account'}
+            </button>
+          </form>
         </div>
 
-        {error && (
-          <div className="rounded-lg bg-rose-50 border border-rose-200 p-3 flex items-start gap-2 text-sm text-rose-700">
-            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Jane Doe"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="jane@example.com"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Minimum 8 characters"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              required
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-lg bg-indigo-600 text-white py-2.5 text-sm font-medium hover:bg-indigo-700 disabled:opacity-60 cursor-pointer"
-          >
-            {submitting ? 'Creating account...' : 'Register'}
-          </button>
-        </form>
-
-        <p className="text-center text-sm text-slate-600">
+        <p className="text-center text-sm text-[#545260]">
           Already have an account?{' '}
-          <Link to="/login" className="text-indigo-600 font-medium hover:underline">
+          <Link to="/login" className="text-[#853bce] font-medium hover:underline">
             Sign in
           </Link>
         </p>

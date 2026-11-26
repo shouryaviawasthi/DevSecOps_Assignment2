@@ -4,6 +4,7 @@ export const RETURN_WINDOW_DAYS_BY_CATEGORY: Record<string, number> = {
   electronics: 7,
   apparel: 14,
   home_kitchen: 14,
+  personal_care: 7,
   books: 7,
 };
 

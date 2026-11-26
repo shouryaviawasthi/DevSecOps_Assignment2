@@ -1,0 +1,43 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ShopCare AI — E-Commerce Customer Support & Refund API",
+    "version": "1.0.0",
+    "description": "REST API for customer authentication, order inspection, support tickets, AI chat, refunds, and human escalations."
+  },
+  "servers": [{ "url": "http://localhost:4000/api", "description": "Local Docker / Dev Server" }],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    }
+  },
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/health": { "get": { "tags": ["System"], "summary": "Health check", "security": [], "responses": { "200": { "description": "Service healthy" } } } },
+    "/auth/register": { "post": { "tags": ["Auth"], "summary": "Register a customer account", "security": [], "responses": { "201": { "description": "User created" } } } },
+    "/auth/login": { "post": { "tags": ["Auth"], "summary": "Authenticate and obtain JWT", "security": [], "responses": { "200": { "description": "Authenticated" } } } },
+    "/auth/logout": { "post": { "tags": ["Auth"], "summary": "Logout current session", "responses": { "200": { "description": "Logged out" } } } },
+    "/auth/me": { "get": { "tags": ["Auth"], "summary": "Get authenticated user profile", "responses": { "200": { "description": "User profile" } } } },
+    "/orders": { "get": { "tags": ["Orders"], "summary": "List orders (customer-scoped or all for staff)", "responses": { "200": { "description": "Orders list" } } } },
+    "/orders/{id}": { "get": { "tags": ["Orders"], "summary": "Get order details (ownership enforced)", "responses": { "200": { "description": "Order detail" } } } },
+    "/tickets": {
+      "get": { "tags": ["Tickets"], "summary": "List tickets with filters", "responses": { "200": { "description": "Tickets list" } } },
+      "post": { "tags": ["Tickets"], "summary": "Create support ticket", "responses": { "201": { "description": "Ticket created" } } }
+    },
+    "/tickets/{id}": {
+      "get": { "tags": ["Tickets"], "summary": "Get ticket details", "responses": { "200": { "description": "Ticket detail" } } },
+      "patch": { "tags": ["Tickets"], "summary": "Update ticket status/priority (staff only)", "responses": { "200": { "description": "Ticket updated" } } }
+    },
+    "/tickets/{id}/messages": {
+      "get": { "tags": ["Messages"], "summary": "List conversation messages", "responses": { "200": { "description": "Messages list" } } },
+      "post": { "tags": ["Messages"], "summary": "Send message and trigger AI agent turn", "responses": { "201": { "description": "Message created" } } }
+    },
+    "/refunds": {
+      "get": { "tags": ["Refunds"], "summary": "List refunds", "responses": { "200": { "description": "Refunds list" } } },
+      "post": { "tags": ["Refunds"], "summary": "Request refund (idempotent, server-side policy & ₹5,000 escalation)", "responses": { "201": { "description": "Processed or escalated" } } }
+    },
+    "/refunds/{id}/decision": { "post": { "tags": ["Refunds"], "summary": "Approve/reject pending refund (staff only)", "responses": { "200": { "description": "Decision recorded" } } } },
+    "/escalations": { "get": { "tags": ["Escalations"], "summary": "List escalations (staff only)", "responses": { "200": { "description": "Escalations list" } } } },
+    "/escalations/{id}/review": { "post": { "tags": ["Escalations"], "summary": "Review escalation (staff only)", "responses": { "200": { "description": "Escalation reviewed" } } } }
+  }
+}

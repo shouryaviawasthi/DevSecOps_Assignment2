@@ -1,13 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Search,
-  AlertTriangle,
-  CheckCircle,
-  XCircle,
-  MessageSquare,
-  AlertCircle,
-} from 'lucide-react';
+import { Search, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { StatusBadge } from '../components/StatusBadge';
 import { apiRequest, ApiError } from '../lib/api';
@@ -95,31 +88,35 @@ export function StaffDashboardPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold text-slate-900">Internal Support Dashboard</h1>
-            <p className="text-sm text-slate-500">
+            <h1 className="text-[24px] font-semibold leading-[32px] text-[#13111c]">
+              Support Desk
+            </h1>
+            <p className="text-sm text-[#545260]">
               Review customer tickets, inspect order context, and resolve escalated refunds
             </p>
           </div>
-          <div className="inline-flex rounded-xl bg-white border border-slate-200 p-1">
+          <div className="inline-flex rounded-[4px] bg-white border border-[#dcdce0] p-0.5">
             <button
               onClick={() => setTab('tickets')}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium cursor-pointer ${
-                tab === 'tickets' ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:text-slate-900'
+              className={`px-3.5 py-1.5 rounded-[4px] text-[13px] font-medium cursor-pointer transition-colors ${
+                tab === 'tickets'
+                  ? 'bg-[#853bce] text-white'
+                  : 'text-[#545260] hover:text-[#13111c]'
               }`}
             >
               Tickets ({tickets.length})
             </button>
             <button
               onClick={() => setTab('escalations')}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium cursor-pointer inline-flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-[4px] text-[13px] font-medium cursor-pointer inline-flex items-center gap-1.5 transition-colors ${
                 tab === 'escalations'
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#853bce] text-white'
+                  : 'text-[#545260] hover:text-[#13111c]'
               }`}
             >
               Escalations
               {pendingEscalationsCount > 0 && (
-                <span className="px-1.5 py-0.5 text-xs rounded-full bg-rose-500 text-white">
+                <span className="px-1.5 py-0.2 text-[11px] rounded-full bg-rose-600 text-white">
                   {pendingEscalationsCount}
                 </span>
               )}
@@ -128,7 +125,7 @@ export function StaffDashboardPage() {
         </div>
 
         {error && (
-          <div className="rounded-xl bg-rose-50 border border-rose-200 p-4 flex items-center gap-2 text-sm text-rose-700">
+          <div className="rounded-[4px] bg-rose-50 border border-rose-200 p-4 flex items-center gap-2 text-sm text-rose-700">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -136,22 +133,22 @@ export function StaffDashboardPage() {
 
         {tab === 'tickets' ? (
           <div className="space-y-4">
-            <div className="bg-white rounded-xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="bg-white border border-[#dcdce0] rounded-[8px] p-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                <Search className="w-4 h-4 text-[#7c7a89] absolute left-3 top-2.5" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search subject, order ID..."
-                  className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full pl-9 pr-3 py-1.5 rounded-[4px] bg-white border border-[#dcdce0] text-sm text-[#13111c] placeholder-[#a1a0ab] focus:outline-none focus:border-[#853bce]"
                 />
               </div>
 
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"
+                className="rounded-[4px] bg-white border border-[#dcdce0] px-3 py-1.5 text-sm text-[#13111c]"
               >
                 <option value="">All Statuses</option>
                 <option value="open">Open</option>
@@ -164,7 +161,7 @@ export function StaffDashboardPage() {
               <select
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value as TicketPriority | '')}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"
+                className="rounded-[4px] bg-white border border-[#dcdce0] px-3 py-1.5 text-sm text-[#13111c]"
               >
                 <option value="">All Priorities</option>
                 <option value="low">Low</option>
@@ -175,32 +172,37 @@ export function StaffDashboardPage() {
             </div>
 
             {loading ? (
-              <div className="h-64 rounded-xl bg-white border border-slate-200 animate-pulse" />
+              <div className="h-64 rounded-[8px] bg-white border border-[#dcdce0] animate-pulse" />
             ) : tickets.length === 0 ? (
-              <div className="bg-white rounded-xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+              <div className="bg-white border border-[#dcdce0] rounded-[8px] p-10 text-center text-sm text-[#545260]">
                 No tickets match the current filters.
               </div>
             ) : (
-              <div className="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100">
+              <div className="bg-white border border-[#dcdce0] rounded-[8px] divide-y divide-[#dcdce0]">
                 {tickets.map((t) => (
                   <div
                     key={t.id}
-                    className="p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+                    className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 hover:bg-[#f7f7f8]/60"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <Link
                           to={`/tickets/${t.id}`}
-                          className="text-sm font-semibold text-indigo-700 hover:underline"
+                          className="text-sm font-semibold text-[#13111c] hover:text-[#853bce]"
                         >
                           {t.subject}
                         </Link>
                         <StatusBadge value={t.priority} />
                         <StatusBadge value={t.status} />
                       </div>
-                      <p className="text-xs text-slate-500">
-                        Customer: {t.customer?.name} ({t.customer?.email})
-                        {t.orderId ? ` · Order ${t.orderId}` : ''}
+                      <p className="text-xs text-[#545260]">
+                        {t.customer?.name} ({t.customer?.email})
+                        {t.orderId && (
+                          <>
+                            {' '}
+                            · <span className="font-mono-code text-[#553f83]">{t.orderId}</span>
+                          </>
+                        )}
                       </p>
                     </div>
 
@@ -208,7 +210,7 @@ export function StaffDashboardPage() {
                       <select
                         value={t.status}
                         onChange={(e) => handleTicketStatusUpdate(t.id, e.target.value as TicketStatus)}
-                        className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
+                        className="rounded-[4px] bg-white border border-[#dcdce0] px-2.5 py-1 text-xs text-[#13111c]"
                       >
                         <option value="open">Open</option>
                         <option value="in_progress">In Progress</option>
@@ -218,10 +220,9 @@ export function StaffDashboardPage() {
                       </select>
                       <Link
                         to={`/tickets/${t.id}`}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium hover:bg-slate-200"
+                        className="px-3 py-1 rounded-[4px] bg-white border border-[#dcdce0] text-[#13111c] text-xs font-medium hover:bg-[#efeff2]"
                       >
-                        <MessageSquare className="w-3.5 h-3.5" />
-                        Inspect
+                        Open
                       </Link>
                     </div>
                   </div>
@@ -230,10 +231,10 @@ export function StaffDashboardPage() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-5 bg-white border border-[#dcdce0] rounded-[8px] divide-y divide-[#dcdce0] overflow-hidden self-start">
               {escalations.length === 0 ? (
-                <div className="bg-white rounded-xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+                <div className="p-10 text-center text-sm text-[#545260]">
                   No escalations found.
                 </div>
               ) : (
@@ -244,54 +245,57 @@ export function StaffDashboardPage() {
                       setSelectedEsc(esc);
                       setInternalNote(esc.internalNote || '');
                     }}
-                    className={`w-full text-left rounded-xl border p-4 space-y-2 cursor-pointer transition-colors ${
-                      selectedEsc?.id === esc.id
-                        ? 'bg-indigo-50/70 border-indigo-300'
-                        : 'bg-white border-slate-200 hover:border-slate-300'
+                    className={`w-full text-left p-4 space-y-1.5 cursor-pointer transition-colors ${
+                      selectedEsc?.id === esc.id ? 'bg-[#efeff2]' : 'hover:bg-[#f7f7f8]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800">
-                        <AlertTriangle className="w-3.5 h-3.5" />
-                        Escalation
+                      <span className="font-mono-code text-[11px] uppercase text-[#553f83] font-medium">
+                        {esc.ticket?.orderId || 'Escalation'}
                       </span>
                       <StatusBadge value={esc.decision} />
                     </div>
-                    <p className="text-sm font-medium text-slate-900">{esc.summary}</p>
-                    <p className="text-xs text-slate-500">
-                      Ticket: {esc.ticket?.subject} · Customer: {esc.ticket?.customer?.name}
+                    <p className="text-sm font-medium text-[#13111c] line-clamp-2">{esc.summary}</p>
+                    <p className="text-xs text-[#545260]">
+                      {esc.ticket?.customer?.name} · {esc.ticket?.subject}
                     </p>
                   </button>
                 ))
               )}
             </div>
 
-            <div>
+            <div className="lg:col-span-7">
               {selectedEsc ? (
-                <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-5">
-                  <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+                <div className="bg-white border border-[#dcdce0] rounded-[8px] p-6 space-y-5">
+                  <div className="flex items-start justify-between gap-3 border-b border-[#dcdce0] pb-4">
                     <div>
-                      <h2 className="text-lg font-semibold text-slate-900">Escalation Review</h2>
-                      <p className="text-xs text-slate-500">
+                      <h2 className="text-[18px] font-semibold text-[#13111c]">
+                        Escalation Review
+                      </h2>
+                      <p className="text-xs text-[#545260]">
                         {selectedEsc.ticket?.customer?.name} ({selectedEsc.ticket?.customer?.email})
                       </p>
                     </div>
                     <StatusBadge value={selectedEsc.decision} />
                   </div>
 
-                  <div className="text-sm text-slate-700 space-y-2">
-                    <p className="font-medium text-slate-900">Summary</p>
-                    <p>{selectedEsc.summary}</p>
+                  <div className="text-sm space-y-2">
+                    <p className="font-medium text-[#13111c]">Summary</p>
+                    <p className="text-[#545260]">{selectedEsc.summary}</p>
                     {selectedEsc.ticket?.order && (
-                      <p className="text-xs text-slate-500">
-                        Order {selectedEsc.ticket.order.id} — {selectedEsc.ticket.order.itemName} (₹
+                      <p className="text-xs text-[#545260]">
+                        Order{' '}
+                        <span className="font-mono-code text-[#553f83]">
+                          {selectedEsc.ticket.order.id}
+                        </span>{' '}
+                        — {selectedEsc.ticket.order.itemName} (₹
                         {Number(selectedEsc.ticket.order.totalAmount).toLocaleString('en-IN')})
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">
+                    <label className="block text-[13px] font-medium text-[#13111c] mb-1">
                       Internal Note / Customer Follow-up
                     </label>
                     <textarea
@@ -299,7 +303,7 @@ export function StaffDashboardPage() {
                       value={internalNote}
                       onChange={(e) => setInternalNote(e.target.value)}
                       placeholder="Add review notes or a question for the customer..."
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full rounded-[4px] bg-white border border-[#dcdce0] px-3 py-2 text-sm text-[#13111c] placeholder-[#a1a0ab] focus:outline-none focus:border-[#853bce]"
                     />
                   </div>
 
@@ -307,15 +311,15 @@ export function StaffDashboardPage() {
                     <button
                       disabled={submittingReview}
                       onClick={() => handleEscalationDecision('approved')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-[#42946e] hover:bg-[#35795a] text-white text-sm font-medium disabled:opacity-50 cursor-pointer transition-colors"
                     >
                       <CheckCircle className="w-4 h-4" />
-                      Approve Refund
+                      Approve refund
                     </button>
                     <button
                       disabled={submittingReview}
                       onClick={() => handleEscalationDecision('rejected')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-rose-600 text-white text-sm font-medium hover:bg-rose-700 disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium disabled:opacity-50 cursor-pointer transition-colors"
                     >
                       <XCircle className="w-4 h-4" />
                       Reject
@@ -323,9 +327,9 @@ export function StaffDashboardPage() {
                     <button
                       disabled={submittingReview}
                       onClick={() => handleEscalationDecision('more_info_requested')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-white border border-[#dcdce0] text-[#13111c] text-sm font-medium hover:bg-[#f7f7f8] disabled:opacity-50 cursor-pointer transition-colors"
                     >
-                      Request More Info
+                      Request more info
                     </button>
                   </div>
 
@@ -333,7 +337,7 @@ export function StaffDashboardPage() {
                     <div className="pt-2">
                       <Link
                         to={`/tickets/${selectedEsc.ticket.id}`}
-                        className="text-xs font-medium text-indigo-600 hover:underline"
+                        className="text-xs font-medium text-[#853bce] hover:underline"
                       >
                         Open full ticket conversation →
                       </Link>
@@ -341,7 +345,7 @@ export function StaffDashboardPage() {
                   )}
                 </div>
               ) : (
-                <div className="bg-white rounded-xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+                <div className="bg-white border border-[#dcdce0] rounded-[8px] p-10 text-center text-sm text-[#545260]">
                   Select an escalation on the left to review and take action.
                 </div>
               )}

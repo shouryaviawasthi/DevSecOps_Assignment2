@@ -235,7 +235,13 @@ export async function runSupportAgentTurn(params: {
   const latestCustomerMsg = customerMessages[customerMessages.length - 1]?.content ?? ticket.description;
   const historyText = ticket.messages.map((m) => m.content).join('\n');
 
-  if (env.MOCK_LLM || !env.GEMINI_API_KEY) {
+  const isPlaceholderKey =
+    !env.GEMINI_API_KEY || env.GEMINI_API_KEY === 'your_gemini_api_key_here';
+
+  if (env.MOCK_LLM || isPlaceholderKey) {
+    if (!env.MOCK_LLM && isPlaceholderKey) {
+      logger.warn('MOCK_LLM is false but GEMINI_API_KEY is missing/placeholder; falling back to mock agent');
+    }
     const mockResult = await runMockAgent(ctx, latestCustomerMsg, ticket.orderId, historyText);
     return { ...mockResult, mode: 'mock' };
   }
@@ -250,27 +256,31 @@ export async function runSupportAgentTurn(params: {
   }
 
   try {
+    logger.info({ mode: 'gemini', model: env.GEMINI_MODEL, ticketId }, 'Invoking live Gemini AI agent');
     const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
     const actionsTaken: string[] = [];
 
-    const contents: Content[] = ticket.messages.map((m) => ({
-      role: m.senderType === SenderType.customer ? 'user' : 'model',
-      parts: [{ text: m.content }],
-    }));
-
-    if (ticket.orderId) {
-      contents.unshift({
-        role: 'user',
-        parts: [{ text: `[Context: Ticket linked to orderId=${ticket.orderId}]` }],
-      });
+    const contents: Content[] = [];
+    for (const m of ticket.messages) {
+      const role = m.senderType === SenderType.customer ? 'user' : 'model';
+      const last = contents[contents.length - 1];
+      if (last && last.role === role && last.parts) {
+        last.parts.push({ text: m.content });
+      } else {
+        contents.push({ role, parts: [{ text: m.content }] });
+      }
     }
+
+    const systemInstruction = ticket.orderId
+      ? `${SYSTEM_INSTRUCTION}\n\n[Ticket Context: This ticket is linked to Order ID ${ticket.orderId}.]`
+      : SYSTEM_INSTRUCTION;
 
     for (let step = 0; step < 5; step++) {
       const response = await ai.models.generateContent({
         model: env.GEMINI_MODEL,
         contents,
         config: {
-          systemInstruction: SYSTEM_INSTRUCTION,
+          systemInstruction,
           tools: [{ functionDeclarations: TOOL_DECLARATIONS }],
           temperature: 0.2,
         },

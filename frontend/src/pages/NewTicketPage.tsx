@@ -61,16 +61,16 @@ export function NewTicketPage() {
 
   return (
     <Layout>
-      <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div className="max-w-2xl mx-auto bg-white border border-[#dcdce0] rounded-[8px] p-6 sm:p-8 space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Create Support Ticket</h1>
-          <p className="text-sm text-slate-500">
-            Describe your issue and chat with our AI support agent or a human specialist
+          <h1 className="text-[22px] font-semibold text-[#13111c]">New Support Ticket</h1>
+          <p className="text-sm text-[#545260] mt-0.5">
+            Describe your issue to start a resolution thread with our support agent
           </p>
         </div>
 
         {error && (
-          <div className="rounded-lg bg-rose-50 border border-rose-200 p-3 flex items-start gap-2 text-sm text-rose-700">
+          <div className="rounded-[4px] bg-rose-50 border border-rose-200 p-3 flex items-start gap-2 text-sm text-rose-700">
             <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
             <span>{error}</span>
           </div>
@@ -79,11 +79,11 @@ export function NewTicketPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Category</label>
+              <label className="block text-[13px] font-medium text-[#13111c] mb-1">Category</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-[4px] bg-white border border-[#dcdce0] px-3 py-2 text-sm text-[#13111c] focus:outline-none focus:border-[#853bce]"
               >
                 <option value="refund">Refund / Return</option>
                 <option value="damaged_item">Damaged or Defective Item</option>
@@ -93,11 +93,11 @@ export function NewTicketPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Priority</label>
+              <label className="block text-[13px] font-medium text-[#13111c] mb-1">Priority</label>
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as TicketPriority)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-[4px] bg-white border border-[#dcdce0] px-3 py-2 text-sm text-[#13111c] focus:outline-none focus:border-[#853bce]"
               >
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>
@@ -107,13 +107,13 @@ export function NewTicketPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-[13px] font-medium text-[#13111c] mb-1">
               Related Order (Optional)
             </label>
             <select
               value={orderId}
               onChange={(e) => setOrderId(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-[4px] bg-white border border-[#dcdce0] px-3 py-2 text-sm text-[#13111c] focus:outline-none focus:border-[#853bce]"
             >
               <option value="">-- No specific order --</option>
               {orders.map((order) => (
@@ -125,25 +125,25 @@ export function NewTicketPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Subject</label>
+            <label className="block text-[13px] font-medium text-[#13111c] mb-1">Subject</label>
             <input
               type="text"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              placeholder="e.g., Request refund for defective headphones"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              placeholder="e.g., Request refund for defective Wireless headphones"
+              className="w-full rounded-[4px] bg-white border border-[#dcdce0] px-3 py-2 text-sm text-[#13111c] placeholder-[#a1a0ab] focus:outline-none focus:border-[#853bce]"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Description</label>
+            <label className="block text-[13px] font-medium text-[#13111c] mb-1">Description</label>
             <textarea
               rows={4}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Please describe what happened..."
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-[4px] bg-white border border-[#dcdce0] px-3 py-2 text-sm text-[#13111c] placeholder-[#a1a0ab] focus:outline-none focus:border-[#853bce]"
               required
             />
           </div>
@@ -152,16 +152,16 @@ export function NewTicketPage() {
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="px-4 py-2 rounded-[4px] border border-[#dcdce0] text-sm font-medium text-[#545260] hover:text-[#13111c] hover:bg-[#f7f7f8] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-60 cursor-pointer"
+              className="px-5 py-2 rounded-[4px] bg-[#853bce] hover:bg-[#553f83] text-white text-sm font-medium disabled:opacity-60 cursor-pointer transition-colors"
             >
-              {submitting ? 'Creating...' : 'Create Ticket & Open Chat'}
+              {submitting ? 'Creating...' : 'Create ticket'}
             </button>
           </div>
         </form>
