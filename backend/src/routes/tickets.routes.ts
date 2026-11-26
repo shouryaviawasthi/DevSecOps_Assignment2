@@ -4,6 +4,7 @@ import { Prisma, Role, SenderType, TicketPriority, TicketStatus } from '@prisma/
 import { prisma } from '../config/prisma';
 import { authenticate, authorize } from '../middleware/auth';
 import { validate } from '../middleware/validate';
+import { runSupportAgentTurn } from '../services/aiAgent.service';
 import { asyncHandler } from '../utils/asyncHandler';
 import { Errors } from '../utils/errors';
 
@@ -215,6 +216,28 @@ ticketsRouter.post(
         content,
       },
     });
+
+    if (senderType === SenderType.customer) {
+      const agentTurn = await runSupportAgentTurn({
+        ticketId,
+        customerId: user.id,
+      });
+
+      const agentMessage = await prisma.message.create({
+        data: {
+          ticketId,
+          senderType: SenderType.ai_agent,
+          content: agentTurn.reply,
+        },
+      });
+
+      res.status(201).json({
+        message,
+        agentMessage,
+        actionsTaken: agentTurn.actionsTaken,
+      });
+      return;
+    }
 
     res.status(201).json({ message });
   }),

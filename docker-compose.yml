@@ -35,6 +35,8 @@ services:
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
     ports:
       - "4000:4000"
+    volumes:
+      - ./policies:/app/policies:ro
     depends_on:
       postgres:
         condition: service_healthy
