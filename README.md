@@ -1,4 +1,4 @@
-# ShopCare AI — Full-Stack E-Commerce Support & Refund Platform
+# NeedHelp? — Full-Stack E-Commerce Support & Refund Platform
 
 A full-stack e-commerce customer support and refund management application built with **React + Vite + TypeScript + Tailwind CSS**, **Express.js (TypeScript)**, **PostgreSQL + Prisma ORM**, **Gemini API (`@google/genai`)**, and **Docker Compose**.
 

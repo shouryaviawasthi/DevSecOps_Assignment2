@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "ShopCare AI — E-Commerce Customer Support & Refund API",
+    "title": "NeedHelp? — E-Commerce Customer Support & Refund API",
     "version": "1.0.0",
     "description": "REST API for customer authentication, order inspection, support tickets, AI chat, refunds, and human escalations."
   },

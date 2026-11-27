@@ -33,7 +33,7 @@ export function Layout({ children }: { children: ReactNode }) {
               {/* <span className="w-2.5 h-2.5 rounded-[2px] bg-[#853bce]" /> */}
               <ShoppingCartIcon className="w-4.5 h-4.5 rounded-[2px] text-[#853bce]" />
               <span className="font-semibold text-[15px] text-[#13111c] tracking-tight">
-                ShopCare
+                NeedHelp?
               </span>
             </Link>
 

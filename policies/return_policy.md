@@ -1,4 +1,4 @@
-# ShopCare Return & Refund Policy
+# NeedHelp? Return & Refund Policy
 
 ## General Refund Rules
 - Refunds are only eligible for orders with status `delivered`.

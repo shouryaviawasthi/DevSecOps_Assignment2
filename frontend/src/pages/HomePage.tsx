@@ -21,7 +21,7 @@ export function HomePage() {
             {/* <span className="w-2.5 h-2.5 rounded-[2px] bg-[#853bce]" /> */}
             <ShoppingCartIcon className="w-4.5 h-4.5 rounded-[2px] text-[#853bce]" />
             <span className="font-semibold text-[15px] text-[#13111c] tracking-tight">
-              ShopCare
+              NeedHelp?
             </span>
           </Link>
 
@@ -168,7 +168,7 @@ export function HomePage() {
 
       <footer className="bg-white border-t border-[#dcdce0] py-5">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#545260]">
-          <span>ShopCare Support Platform</span>
+          <span>NeedHelp? Support Platform</span>
           <span className="font-mono-code">PostgreSQL · Express · React · Gemini</span>
         </div>
       </footer>

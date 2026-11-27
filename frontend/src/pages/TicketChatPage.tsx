@@ -128,7 +128,7 @@ export function TicketChatPage() {
                             {isCustomer
                               ? 'Customer'
                               : isAgent
-                                ? 'ShopCare AI Agent'
+                                ? 'NeedHelp? AI Agent'
                                 : 'Support Specialist'}
                           </span>
                           <span className="font-mono-code text-[#7c7a89]">

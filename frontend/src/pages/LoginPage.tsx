@@ -38,7 +38,7 @@ export function LoginPage() {
         <Link to="/" className="inline-flex items-center gap-2">
           {/* <span className="w-2.5 h-2.5 rounded-[2px] bg-[#853bce]" /> */}
           <ShoppingCartIcon className="w-4.5 h-4.5 rounded-[2px] text-[#853bce]" />
-          <span className="font-semibold text-[15px] text-[#13111c] tracking-tight">ShopCare</span>
+          <span className="font-semibold text-[15px] text-[#13111c] tracking-tight">NeedHelp?</span>
         </Link>
 
         <div className="bg-white border border-[#dcdce0] rounded-[8px] p-6 sm:p-8 space-y-6">
